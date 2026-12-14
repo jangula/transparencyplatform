@@ -117,3 +117,11 @@ SETUP_COMPLETE.txt
 STATUS_SUMMARY.md
 STATUS_UPDATE.md
 SYSTEM_RUNNING.md
+
+# Environment files and their backups: never commit these.
+# (backend/.env.bak2 was committed by mistake in Nov 2025; its values are burned.)
+.env
+.env.*
+!.env.example
+*.env.bak*
+*.env.save
