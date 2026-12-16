@@ -37,6 +37,9 @@ cp backend/.env.example backend/.env
 ### Step 3: Start All Services
 
 ```bash
+# Once: give the stack its own signing key (the file is ignored by git)
+echo "SECRET_KEY=$(openssl rand -hex 32)" >> .env
+
 # Start PostgreSQL, Redis, Backend, and Frontend
 docker-compose up -d
 
