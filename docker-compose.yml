@@ -1,3 +1,8 @@
+# SECRET_KEY signs every session token, so it is never written in this file.
+# Put it in a .env file beside this one (ignored by git):
+#     SECRET_KEY=<output of: openssl rand -hex 32>
+# The stack refuses to start without it.
+
 version: '3.8'
 
 services:
@@ -51,7 +56,7 @@ services:
       REDIS_URL: redis://redis:6379/0
       
       # Security
-      SECRET_KEY: change_this_secret_key_in_production_use_openssl_rand_hex_32
+      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in a .env file beside docker-compose.yml. Generate one with - openssl rand -hex 32}
       JWT_ALGORITHM: HS256
       ACCESS_TOKEN_EXPIRE_MINUTES: 60
       REFRESH_TOKEN_EXPIRE_DAYS: 7
@@ -126,7 +131,7 @@ services:
     environment:
       DATABASE_URL: postgresql://nstp_user:nstp_password_change_in_production@postgres:5432/transparency_platform
       REDIS_URL: redis://redis:6379/0
-      SECRET_KEY: change_this_secret_key_in_production_use_openssl_rand_hex_32
+      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in a .env file beside docker-compose.yml. Generate one with - openssl rand -hex 32}
       SMTP_HOST: smtp.sendgrid.net
       SMTP_PORT: 587
       SMTP_USER: apikey
@@ -152,7 +157,7 @@ services:
     environment:
       DATABASE_URL: postgresql://nstp_user:nstp_password_change_in_production@postgres:5432/transparency_platform
       REDIS_URL: redis://redis:6379/0
-      SECRET_KEY: change_this_secret_key_in_production_use_openssl_rand_hex_32
+      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in a .env file beside docker-compose.yml. Generate one with - openssl rand -hex 32}
     volumes:
       - ./backend:/app
     depends_on:
